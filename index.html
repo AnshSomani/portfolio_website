@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Ansh Somani — Developer &amp; Engineer</title>
-  <meta name="description" content="Ansh Somani — Full-stack developer, ICPC Regionalist, and competitive programmer. Building digital products with precision."/>
+  <meta name="description" content="Ansh Somani — Full-stack developer, 2× ICPC Regionalist, and competitive programmer. Building digital products with precision."/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css"/>
   <style>
@@ -147,6 +147,18 @@
     .sk-mini:hover .sk-mini-name{color:var(--accent)}
     .sk-mini-sub{font-size:.62rem;color:var(--text2);line-height:1.4}
 
+    /* ═══ EXPERIENCE CARD ═══ */
+    .card-exp-role{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+    .card-exp-company{font-family:var(--serif);font-size:1.55rem;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+    .card-exp-company em{font-style:italic;color:var(--accent)}
+    .card-exp-date{padding:4px 11px;font-family:var(--mono);font-size:.55rem;color:var(--accent);border:1px solid rgba(200,255,0,.22);background:var(--accent-dim);border-radius:14px;white-space:nowrap;letter-spacing:.04em}
+    .card-exp-sub{font-size:.66rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+    .card-exp-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+    .card-exp-list li{position:relative;padding-left:16px;font-size:.77rem;color:var(--text3);line-height:1.65;font-weight:300}
+    .card-exp-list li::before{content:'▸';position:absolute;left:0;top:0;color:var(--accent);font-size:.7rem;line-height:1.7}
+    .card-exp-list strong{color:var(--text);font-weight:500}
+    .card-exp-list code{font-family:var(--mono);font-size:.66rem;color:var(--accent);background:rgba(200,255,0,.06);padding:1px 5px;border-radius:4px}
+
     /* ═══ PROJECT CARD ═══ */
     .card-project-link{text-decoration:none;color:var(--text);display:block;cursor:none}
     .card-proj-img-wrap{width:100%;height:190px;border-radius:14px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border);position:relative}
@@ -258,7 +270,8 @@
     <ul class="nav-links">
       <li><a href="#card-about">About</a></li>
       <li><a href="#card-skills">Skills</a></li>
-      <li><a href="#card-proj-1">Work</a></li>
+      <li><a href="#card-experience">Experience</a></li>
+      <li><a href="#card-proj-0">Work</a></li>
       <li><a href="#card-achievements">Achievements</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -308,10 +321,10 @@
         <img src="Ansh somani image.jpeg" alt="Ansh Somani"/>
       </div>
       <h2 class="card-title">Turning complex ideas into <em>elegant</em> solutions.</h2>
-      <p class="card-about-text">I'm a <strong>B.Tech Computer Science</strong> student at <strong>IIIT Kota</strong> with a deep passion for building things that make a real impact. As an <strong>ICPC 2025 Regionalist</strong> and core member of Algorithmus, I've organized Endeavour 3.0 &amp; 4.0, boosting participation by 35%.</p>
+      <p class="card-about-text">I'm a <strong>B.Tech Computer Science</strong> student at <strong>IIIT Kota</strong> with a deep passion for building things that make a real impact. A <strong>2× ICPC Regionalist (2025 &amp; 2026)</strong>, freelance full-stack developer for <strong>Chambal Knots</strong>, and core member of Algorithmus, I've organized Endeavour 3.0 &amp; 4.0, boosting participation by 35%.</p>
       <div class="card-about-tags"><span>Problem Solver</span><span>Team Player</span><span>Quick Learner</span><span>Open Source</span></div>
       <div class="card-stats">
-        <div><div class="card-stat-num" data-count="9.4" data-dec="1">0</div><div class="card-stat-lbl">CGPA</div></div>
+        <div><div class="card-stat-num" data-count="9.38" data-dec="2">0</div><div class="card-stat-lbl">CGPA</div></div>
         <a href="https://codeforces.com/profile/imagineansh05" target="_blank" style="text-decoration:none; color:inherit;"><div class="card-stat-num" data-count="1619">0</div><div class="card-stat-lbl">Codeforces</div></a>
         <a href="https://leetcode.com/u/anshsomani05/" target="_blank" style="text-decoration:none; color:inherit;"><div class="card-stat-num" data-count="2015">0</div><div class="card-stat-lbl">LeetCode</div></a>
         <a href="https://www.codechef.com/users/imagineansh05" target="_blank" style="text-decoration:none; color:inherit;"><div class="card-stat-num" data-count="1834">0</div><div class="card-stat-lbl">CodeChef</div></a>
@@ -328,23 +341,46 @@
       </div>
       <h2 class="card-title">Technologies I <em>wield.</em></h2>
       <div class="card-skills-grid">
-        <div class="sk-mini"><span class="sk-mini-icon">⚛️</span><div><div class="sk-mini-name">React / TypeScript</div><div class="sk-mini-sub">Component-driven UI</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🟢</span><div><div class="sk-mini-name">Node.js / Express</div><div class="sk-mini-sub">Backend APIs &amp; services</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">⚛️</span><div><div class="sk-mini-name">React / TypeScript</div><div class="sk-mini-sub">Component-driven UI · Vite · Tailwind</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🟢</span><div><div class="sk-mini-name">Node.js / Express</div><div class="sk-mini-sub">Backend APIs · worker_threads · JWT</div></div></div>
         <div class="sk-mini"><span class="sk-mini-icon">🐹</span><div><div class="sk-mini-name">Go / Echo</div><div class="sk-mini-sub">High-concurrency backends</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">💻</span><div><div class="sk-mini-name">C/C++ / Java / C#</div><div class="sk-mini-sub">Competitive programming</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🗄️</span><div><div class="sk-mini-name">PostgreSQL / MongoDB</div><div class="sk-mini-sub">Relational &amp; NoSQL</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">⚡</span><div><div class="sk-mini-name">Redis / Docker</div><div class="sk-mini-sub">Caching &amp; containers</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🤖</span><div><div class="sk-mini-name">AI / Prompt Eng.</div><div class="sk-mini-sub">LLM workflows &amp; agents</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🐙</span><div><div class="sk-mini-name">Git / AWS / Postman</div><div class="sk-mini-sub">DevOps &amp; cloud</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">💻</span><div><div class="sk-mini-name">C/C++ / Java / Python / C#</div><div class="sk-mini-sub">Competitive programming &amp; scripting</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🗄️</span><div><div class="sk-mini-name">PostgreSQL / MongoDB</div><div class="sk-mini-sub">Relational, SQL Server &amp; NoSQL</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">⚡</span><div><div class="sk-mini-name">Redis / Docker</div><div class="sk-mini-sub">Caching, circuit breakers &amp; containers</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">💳</span><div><div class="sk-mini-name">Payments &amp; Cloud</div><div class="sk-mini-sub">Razorpay · Cloudinary · Neon · Upstash</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🌐</span><div><div class="sk-mini-name">Web &amp; CS Core</div><div class="sk-mini-sub">HTML/CSS · jQuery · Bootstrap · OS/DBMS/CN</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🤖</span><div><div class="sk-mini-name">AI / Prompt Eng.</div><div class="sk-mini-sub">LLM tool-calling, workflows &amp; agents</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🐙</span><div><div class="sk-mini-name">Git / AWS / Postman</div><div class="sk-mini-sub">DevOps, Render, Vercel &amp; testing</div></div></div>
       </div>
     </div>
 
-    <!-- ══ 03 — KESTREL (LEFT) ══ -->
-    <div class="spiral-card card-left" id="card-proj-0">
+    <!-- ══ 03 — EXPERIENCE (LEFT) ══ -->
+    <div class="spiral-card card-left" id="card-experience">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
         <span class="card-index">03</span>
+        <span class="card-label">Experience</span>
+      </div>
+      <div class="card-exp-role">
+        <h2 class="card-exp-company">Chambal <em>Knots</em></h2>
+        <span class="card-exp-date">Nov – Dec 2026</span>
+      </div>
+      <div class="card-exp-sub">Freelance Full-Stack Developer · Kota, Rajasthan</div>
+      <ul class="card-exp-list">
+        <li>Architected and deployed a production <strong>B2C e-commerce platform</strong> for an independent handmade crochet studio, hosted across <strong>Neon</strong>, <strong>Upstash</strong>, <strong>Render</strong>, and <strong>Vercel</strong>.</li>
+        <li>Prevented overselling on one-of-one inventory via <strong>15-minute checkout stock reservations</strong> using PostgreSQL row-level locking (<code>SELECT ... FOR UPDATE</code>), an automated sweeper, and a made-to-order weekly capacity cap.</li>
+        <li>Built an <strong>idempotent Razorpay webhook pipeline</strong> with raw-body <strong>HMAC-SHA256</strong> verification and <code>x-razorpay-event-id</code> deduplication, Redis version-key cache-aside invalidation, HttpOnly refresh token rotation, and signed <strong>Cloudinary</strong> uploads.</li>
+      </ul>
+      <div class="card-proj-tech"><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>Razorpay</span><span>Neon</span><span>Upstash</span><span>Render</span><span>Vercel</span><span>Cloudinary</span></div>
+    </div>
+
+    <!-- ══ 04 — KESTREL (RIGHT) ══ -->
+    <div class="spiral-card card-right" id="card-proj-0">
+      <div class="card-connector"></div>
+      <div class="card-node"></div>
+      <div class="card-header">
+        <span class="card-index">04</span>
         <span class="card-label">Project</span>
       </div>
       <a href="https://github.com/AnshSomani/kestrel" target="_blank" class="card-project-link">
@@ -353,17 +389,17 @@
           <span class="card-proj-arrow">↗</span>
         </div>
         <div class="card-proj-info"><h3 class="card-proj-name">Kestrel</h3><span class="card-proj-cat">High-Performance Engine</span></div>
-        <p class="card-proj-desc">High-throughput webhook delivery engine processing 2M-event bursts at 1,652 deliveries/sec with zero dropped payloads.</p>
-        <div class="card-proj-tech"><span>Go</span><span>Echo</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TypeScript</span></div>
+        <p class="card-proj-desc">Concurrent webhook delivery engine processing 2M-event bursts with zero dropped payloads, 3,846 req/sec ingestion (async in-memory stat aggregator), and 1,652 deliveries/sec via a 32-thread worker pool, FOR UPDATE SKIP LOCKED, Redis circuit breakers, exponential backoff &amp; DLQs.</p>
+        <div class="card-proj-tech"><span>Node.js</span><span>worker_threads</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TypeScript</span></div>
       </a>
     </div>
 
-    <!-- ══ 04 — SKILLSWAP (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-proj-1">
+    <!-- ══ 05 — SKILLSWAP (LEFT) ══ -->
+    <div class="spiral-card card-left" id="card-proj-1">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
-        <span class="card-index">04</span>
+        <span class="card-index">05</span>
         <span class="card-label">Project</span>
       </div>
       <a href="https://github.com/AnshSomani/SkillSwap" target="_blank" class="card-project-link">
@@ -372,17 +408,17 @@
           <span class="card-proj-arrow">↗</span>
         </div>
         <div class="card-proj-info"><h3 class="card-proj-name">SkillSwap</h3><span class="card-proj-cat">Full-Stack Platform</span></div>
-        <p class="card-proj-desc">Skill exchange marketplace with JWT auth, multi-skill swapping, request tracking and admin dashboard.</p>
-        <div class="card-proj-tech"><span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
+        <p class="card-proj-desc">Skill exchange marketplace with JWT auth, bcryptjs hashing, multi-skill swapping, request tracking, search/filter, and admin moderation dashboard.</p>
+        <div class="card-proj-tech"><span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>bcryptjs</span></div>
       </a>
     </div>
 
-    <!-- ══ 05 — SECONDHAND (LEFT) ══ -->
-    <div class="spiral-card card-left" id="card-proj-2">
+    <!-- ══ 06 — SECONDHAND (RIGHT) ══ -->
+    <div class="spiral-card card-right" id="card-proj-2">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
-        <span class="card-index">05</span>
+        <span class="card-index">06</span>
         <span class="card-label">Project</span>
       </div>
       <a href="https://github.com/AnshSomani/SecondHand" target="_blank" class="card-project-link">
@@ -396,12 +432,12 @@
       </a>
     </div>
 
-    <!-- ══ 06 — JOB ALERT (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-proj-3">
+    <!-- ══ 07 — JOB ALERT (LEFT) ══ -->
+    <div class="spiral-card card-left" id="card-proj-3">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
-        <span class="card-index">06</span>
+        <span class="card-index">07</span>
         <span class="card-label">Project</span>
       </div>
       <a href="https://github.com/AnshSomani/Job_Alert" target="_blank" class="card-project-link">
@@ -415,12 +451,12 @@
       </a>
     </div>
 
-    <!-- ══ 07 — RENTAL MANAGEMENT (LEFT) ══ -->
-    <div class="spiral-card card-left" id="card-proj-4">
+    <!-- ══ 08 — RENTAL MANAGEMENT (RIGHT) ══ -->
+    <div class="spiral-card card-right" id="card-proj-4">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
-        <span class="card-index">07</span>
+        <span class="card-index">08</span>
         <span class="card-label">Project</span>
       </div>
       <a href="https://github.com/AnshSomani/Rental-Management" target="_blank" class="card-project-link">
@@ -434,17 +470,18 @@
       </a>
     </div>
 
-    <!-- ══ 08 — ACHIEVEMENTS (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-achievements">
+    <!-- ══ 09 — ACHIEVEMENTS (LEFT) ══ -->
+    <div class="spiral-card card-left" id="card-achievements">
       <div class="card-connector"></div>
       <div class="card-node"></div>
       <div class="card-header">
-        <span class="card-index">08</span>
+        <span class="card-index">09</span>
         <span class="card-label">Achievements</span>
       </div>
       <h2 class="card-title">Milestones &amp; <em>recognition.</em></h2>
       <div>
-        <div class="card-ach-item"><div class="card-ach-icon">🏆</div><div><div class="card-ach-title">ICPC 2025 Regionalist</div><div class="card-ach-desc">Qualified for ICPC Asia West — Kanpur site</div></div><div class="card-ach-badge">2025</div></div>
+        <div class="card-ach-item"><div class="card-ach-icon">🥇</div><div><div class="card-ach-title">ICPC 2026 Regionalist</div><div class="card-ach-desc">Secured Rank 7 (Mathura) and Rank 40 (Kanpur)</div></div><div class="card-ach-badge">2026</div></div>
+        <div class="card-ach-item"><div class="card-ach-icon">🏆</div><div><div class="card-ach-title">ICPC 2025 Regionalist</div><div class="card-ach-desc">ICPC Asia West — Kanpur site · Secured Rank 90</div></div><div class="card-ach-badge">2025</div></div>
         <a href="https://codeforces.com/profile/imagineansh05" target="_blank" style="text-decoration:none; color:inherit;" class="card-ach-item"><div class="card-ach-icon">🟣</div><div><div class="card-ach-title">Expert on Codeforces</div><div class="card-ach-desc">Peak rating 1619 — Expert rank</div></div><div class="card-ach-badge">CF</div></a>
         <a href="https://www.codechef.com/users/imagineansh05" target="_blank" style="text-decoration:none; color:inherit;" class="card-ach-item"><div class="card-ach-icon">⭐</div><div><div class="card-ach-title">4★ on CodeChef</div><div class="card-ach-desc">Rating 1834 · Global #4086 · India #3381</div></div><div class="card-ach-badge">CC</div></a>
         <a href="https://leetcode.com/u/anshsomani05/" target="_blank" style="text-decoration:none; color:inherit;" class="card-ach-item"><div class="card-ach-icon">♞</div><div><div class="card-ach-title">Knight on LeetCode</div><div class="card-ach-desc">Rating 2015 — Knight badge holder</div></div><div class="card-ach-badge">LC</div></a>
@@ -561,7 +598,7 @@
   helixGroup.add(helixPts);
 
   // 1d. Ring accents at section positions
-  const ringPositions = [-3.8, -2.2, -0.6, 0.6, 1.8, 3.0, 4.0];
+  const ringPositions = [-4.0, -2.9, -1.7, -0.6, 0.6, 1.7, 2.8, 3.9];
   const rings = [];
   ringPositions.forEach(y => {
     const ring = new THREE.Mesh(
@@ -742,12 +779,14 @@
   // ═══════════════════════════════════════════════════
   const twPhrases = [
     'console.log("Hello, World!");',
-    'ICPC Regionalist 2025',
+    '2× ICPC Regionalist (2025 & 2026)',
+    'ICPC 2026 — Rank 7 Mathura · Rank 40 Kanpur',
+    'Freelance Dev — Chambal Knots',
     'LeetCode Knight — Rating 2015',
-    'Building full-stack MERN apps',
+    'Building full-stack MERN & Postgres apps',
     'Codeforces Expert (1619)',
     'const passion = "code";',
-    'git push origin master',
+    'git push origin main',
     'npm run build-the-future'
   ];
   let twIdx = 0, twChar = 0, twDeleting = false, twTimeout;
@@ -1020,12 +1059,13 @@
   tov.onclick = e => { if(e.target === tov) tov.classList.remove('on'); };
 
   const cmds = {
-    help: 'Commands:\n  <span class="hl">about</span> · <span class="hl">skills</span> · <span class="hl">projects</span> · <span class="hl">achievements</span>\n  <span class="hl">education</span> · <span class="hl">contact</span> · <span class="hl">clear</span> · <span class="hl">exit</span>',
-    about: '👋 <span class="hl">Ansh Somani</span> — B.Tech CSE @ IIIT Kota\nFull-stack dev · ICPC Regionalist · CF Expert\nPassionate about clean code & impactful products.',
-    skills: '⚛️ React · Node · Express · MongoDB\n💻 C++ · Java · Python · SQL\n🤖 AI/ML · Prompt Engineering · LLM Agents\n🛠️ Git · AWS · Postman · Tailwind',
-    projects: '01 <span class="hl">SkillSwap</span> — Skill exchange marketplace\n02 <span class="hl">SecondHand</span> — Campus e-commerce\n03 <span class="hl">Job Alert</span> — Automated notifications\n04 <span class="hl">Rental Mgmt</span> — Odoo Hackathon finalist',
-    achievements: '🏆 ICPC 2025 Regionalist\n🟣 CF Expert (1619) · ⭐ CC 4★ (1834)\n♞ LC Knight (2015)\n🛒 Flipkart Grid Semi-finalist\n🏅 Odoo Hackathon Finalist',
-    education: '🎓 B.Tech CSE — IIIT Kota — 9.29 CGPA — 2023–27\n📜 12th CBSE — 88% · 10th CBSE — 95.8%',
+    help: 'Commands:\n  <span class="hl">about</span> · <span class="hl">experience</span> · <span class="hl">skills</span> · <span class="hl">projects</span>\n  <span class="hl">achievements</span> · <span class="hl">education</span> · <span class="hl">contact</span> · <span class="hl">clear</span> · <span class="hl">exit</span>',
+    about: '👋 <span class="hl">Ansh Somani</span> — B.Tech CSE @ IIIT Kota\nFull-stack dev · 2× ICPC Regionalist · CF Expert\nFreelance dev @ Chambal Knots · Algorithmus Core Member',
+    experience: '💼 <span class="hl">Freelance Full-Stack Developer — Chambal Knots</span> (Nov–Dec 2026)\nB2C e-commerce (Node.js, PostgreSQL, Redis, React, Razorpay)\nHosted on Neon · Upstash · Render · Vercel\nSELECT ... FOR UPDATE reservations · Idempotent HMAC-SHA256 webhooks\nRedis version-key cache invalidation · Signed Cloudinary uploads',
+    skills: '⚛️ React · TypeScript · Vite · Tailwind · jQuery · Bootstrap\n🟢 Node.js · Express · worker_threads · Go · Echo\n🗄️ PostgreSQL · MongoDB · SQL Server · Redis\n💻 C/C++ · Java · Python · C# · SQL · HTML/CSS/JSON\n💳 Razorpay · Cloudinary · Neon · Upstash · Render · Vercel\n🤖 AI/ML · Prompt Engineering · LLM Tool-Calling &amp; Agents\n🛠️ Git · AWS · Docker · Postman · OS/DBMS/OOPS/CN',
+    projects: '01 <span class="hl">Kestrel</span> — High-throughput webhook delivery engine\n02 <span class="hl">SkillSwap</span> — Skill exchange marketplace\n03 <span class="hl">SecondHand</span> — Campus e-commerce\n04 <span class="hl">Job Alert</span> — Automated notifications\n05 <span class="hl">Rental Mgmt</span> — Odoo Hackathon finalist',
+    achievements: '🥇 ICPC 2026 Regionalist — Rank 7 (Mathura) · Rank 40 (Kanpur)\n🏆 ICPC 2025 Regionalist — Rank 90 (Kanpur)\n🟣 CF Expert (1619) · ⭐ CC 4★ (1834) · ♞ LC Knight (2015)\n🛒 Flipkart Grid 7.0 Semi-finalist · 🏅 Odoo Hackathon 2025 Finalist\n🔗 HackTheChain 3.0 Grand Finalist · 🧠 Microsoft AI Fluency Trophy (2026)',
+    education: '🎓 B.Tech CSE — IIIT Kota — 9.38 CGPA (Till 6th Sem) — 2023–27\n📜 12th CBSE — 88% (2023) · 10th CBSE — 95.8% (2021)',
     contact: '📧 anshsomani05@gmail.com\n📱 +91 63762-89557\n🐙 github.com/AnshSomani\n💼 linkedin.com/in/ansh-somani'
   };
 
