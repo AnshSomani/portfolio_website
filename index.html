@@ -4,7 +4,18 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Ansh Somani — Developer &amp; Engineer</title>
-  <meta name="description" content="Ansh Somani — Full-stack developer, 2× ICPC Regionalist, and competitive programmer. Building digital products with precision."/>
+  <meta name="description" content="Ansh Somani — Full-stack developer, 2× ICPC Regionalist, and competitive programmer. Building high-throughput backends, AI/RAG systems, and production web apps."/>
+  <link rel="canonical" href="https://anshsomani.tech/"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='34' fill='%23c8ff00'%3EA%3C/text%3E%3C/svg%3E"/>
+  <meta property="og:title" content="Ansh Somani — Developer &amp; Engineer"/>
+  <meta property="og:description" content="Full-stack developer, 2× ICPC Regionalist, and competitive programmer. Building high-throughput systems, AI/RAG tools, and production apps."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://anshsomani.tech/"/>
+  <meta property="og:image" content="https://anshsomani.tech/Kestrel.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Ansh Somani — Developer &amp; Engineer"/>
+  <meta name="twitter:description" content="Full-stack developer, 2× ICPC Regionalist, and competitive programmer."/>
+  <meta name="twitter:image" content="https://anshsomani.tech/Kestrel.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css"/>
   <style>
@@ -32,6 +43,8 @@
     .cursor-follow.big::after{content:'View';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.55rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);opacity:.9}
     .cursor-follow.proj-hover{width:140px;height:140px;border-color:rgba(200,255,0,.08);background:rgba(200,255,0,.02)}
     .cursor-follow.proj-hover::after{content:'Explore ↗';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.55rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);opacity:.85}
+    .cursor-follow.swap-hover{width:128px;height:128px;border-color:rgba(200,255,0,.22);background:rgba(200,255,0,.04)}
+    .cursor-follow.swap-hover::after{content:'Swap ⇄';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.55rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);opacity:.95}
 
     /* ═══ NOISE OVERLAY ═══ */
     .noise{position:fixed;inset:0;z-index:9500;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:256px}
@@ -159,20 +172,60 @@
     .card-exp-list strong{color:var(--text);font-weight:500}
     .card-exp-list code{font-family:var(--mono);font-size:.66rem;color:var(--accent);background:rgba(200,255,0,.06);padding:1px 5px;border-radius:4px}
 
-    /* ═══ PROJECT CARD ═══ */
+    /* ═══ PROJECT CARD & POKER DECK ═══ */
+    .spiral-card.deck-card{padding:0;background:transparent;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;box-shadow:none}
+    .spiral-card.deck-card::before{display:none}
+    .spiral-card.deck-card:hover{border-color:transparent;box-shadow:none;z-index:25}
+    .deck-hint{position:absolute;top:-32px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:20px;font-family:var(--mono);font-size:.5rem;letter-spacing:.08em;color:var(--accent);background:rgba(16,16,16,.92);border:1px solid rgba(200,255,0,.22);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:10}
+    .deck-card:hover .deck-hint{opacity:1;transform:translateX(-50%) translateY(-2px)}
+    .deck-card.is-peeking .deck-hint{opacity:0}
+    .deck-stack{position:relative;padding-top:48px}
+    .deck-face{border-radius:24px;border:1px solid var(--border);background:rgba(16,16,16,.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);padding:26px 32px 30px;transition:transform .52s var(--ease),opacity .45s var(--ease),border-color .35s,box-shadow .45s,filter .45s;will-change:transform,opacity;overflow:hidden}
+    .deck-face::before{content:'';position:absolute;inset:0;border-radius:24px;background:radial-gradient(ellipse at var(--gx,30%) var(--gy,30%),rgba(200,255,0,.035),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+    .deck-face.is-front{position:relative;z-index:3;transform:translateY(0) scale(1);opacity:1;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+    .deck-face.is-front:hover{border-color:rgba(200,255,0,.18);box-shadow:0 26px 84px rgba(0,0,0,.62),0 0 50px rgba(200,255,0,.03)}
+    .deck-face.is-front:hover::before{opacity:1}
+    .deck-face.is-back{position:absolute;top:0;left:0;right:0;z-index:1;transform:translateY(0) scale(.955);transform-origin:top center;opacity:.92;cursor:pointer;padding-top:12px;border-color:rgba(255,255,255,.11);background:rgba(20,20,20,.96);box-shadow:0 12px 38px rgba(0,0,0,.45)}
+    .deck-face.is-back .deck-peek-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06);min-height:36px}
+    .deck-face.is-front .deck-peek-bar{display:none}
+    .deck-face.is-back .card-header{display:none}
+    .deck-face.is-back .deck-body{opacity:.55;pointer-events:none;transition:opacity .4s var(--ease)}
+    .deck-peek-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
+    .deck-peek-idx{font-family:var(--mono);font-size:.58rem;color:var(--accent);opacity:.85;flex-shrink:0}
+    .deck-peek-name{font-family:var(--serif);font-size:.98rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .deck-peek-cat{font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .deck-swap-pill{flex-shrink:0;padding:3px 9px;border-radius:12px;font-family:var(--mono);font-size:.5rem;letter-spacing:.05em;color:var(--text3);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:all .3s var(--ease)}
+    .deck-card.is-peeking .deck-face.is-back{transform:translateY(-8px) scale(.99);border-color:rgba(200,255,0,.38);box-shadow:0 32px 92px rgba(0,0,0,.78),0 0 40px rgba(200,255,0,.09);opacity:1}
+    .deck-card.is-peeking .deck-face.is-back .deck-body{opacity:1}
+    .deck-card.is-peeking .deck-face.is-back .deck-swap-pill{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+    .deck-card.is-peeking .deck-face.is-front{transform:translateY(64%) scale(.965);opacity:.42;filter:brightness(.68);pointer-events:none}
+    .deck-card .card-connector{top:calc(50% + 24px)}
+    .deck-card .card-node{top:calc(50% + 24px)}
+    .deck-face .card-header{margin-bottom:14px}
+    .card-deck-tag{font-family:var(--mono);font-size:.5rem;color:var(--text2);margin-left:auto;letter-spacing:.08em;opacity:.75}
     .card-project-link{text-decoration:none;color:var(--text);display:block;cursor:none}
-    .card-proj-img-wrap{width:100%;height:190px;border-radius:14px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border);position:relative}
-    .card-proj-img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .5s;filter:grayscale(40%) brightness(.85)}
-    .card-project-link:hover .card-proj-img{transform:scale(1.06);filter:grayscale(0%) brightness(1)}
-    .card-proj-info{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
-    .card-proj-name{font-family:var(--serif);font-size:1.6rem;font-weight:400;letter-spacing:-.02em;transition:color .3s}
-    .card-project-link:hover .card-proj-name{color:var(--accent)}
-    .card-proj-cat{font-size:.62rem;color:var(--text2);letter-spacing:.12em;text-transform:uppercase}
-    .card-proj-desc{font-size:.78rem;color:var(--text3);line-height:1.7;margin-bottom:16px;font-weight:300}
+    .card-proj-img-wrap{width:100%;height:178px;border-radius:14px;overflow:hidden;margin-bottom:16px;border:1px solid var(--border);position:relative;display:block;text-decoration:none;background:#0e0e0e}
+    .card-proj-img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s var(--ease),filter .5s;filter:grayscale(28%) brightness(.9)}
+    .deck-face.is-front:hover .card-proj-img{transform:scale(1.04);filter:grayscale(0%) brightness(1)}
+    .card-proj-placeholder{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px;text-align:center;background:radial-gradient(circle at 20% 20%,rgba(200,255,0,.09),transparent 55%),linear-gradient(135deg,#0d0d0d 0%,#151712 100%);position:relative;overflow:hidden}
+    .card-proj-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+    .card-proj-placeholder-icon{font-size:1.85rem;position:relative;z-index:1}
+    .card-proj-placeholder-title{font-family:var(--serif);font-size:1.25rem;color:var(--text);letter-spacing:-.01em;position:relative;z-index:1}
+    .card-proj-placeholder-sub{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);opacity:.85;position:relative;z-index:1;padding:3px 9px;border:1px solid rgba(200,255,0,.22);border-radius:12px;background:rgba(200,255,0,.06)}
+    .card-proj-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+    .card-proj-name{font-family:var(--serif);font-size:1.52rem;font-weight:400;letter-spacing:-.02em;transition:color .3s;text-decoration:none;color:var(--text)}
+    .deck-face.is-front .card-proj-name:hover,.card-project-link:hover .card-proj-name{color:var(--accent)}
+    .card-proj-cat{font-size:.58rem;color:var(--text2);letter-spacing:.12em;text-transform:uppercase}
+    .card-proj-desc{font-size:.76rem;color:var(--text3);line-height:1.65;margin-bottom:13px;font-weight:300}
     .card-proj-tech{display:flex;flex-wrap:wrap;gap:5px}
-    .card-proj-tech span{padding:4px 10px;font-family:var(--mono);font-size:.55rem;background:rgba(255,255,255,.05);color:var(--text3);border-radius:10px;border:1px solid rgba(255,255,255,.04)}
-    .card-proj-arrow{position:absolute;top:18px;right:18px;font-size:1.2rem;color:var(--text2);transition:all .4s var(--ease);opacity:0}
-    .card-project-link:hover .card-proj-arrow{color:var(--accent);transform:translate(4px,-4px);opacity:1}
+    .card-proj-tech span{padding:3.5px 9px;font-family:var(--mono);font-size:.53rem;background:rgba(255,255,255,.05);color:var(--text3);border-radius:10px;border:1px solid rgba(255,255,255,.04)}
+    .card-proj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+    .card-ext-link{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:14px;font-family:var(--mono);font-size:.54rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--text);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:all .3s var(--ease);cursor:none}
+    .card-ext-link:hover{border-color:rgba(200,255,0,.4);color:var(--accent);background:var(--accent-dim)}
+    .card-ext-link.primary{border-color:rgba(200,255,0,.28);color:var(--accent);background:var(--accent-dim)}
+    .card-ext-link.primary:hover{background:var(--accent);color:var(--bg)}
+    .card-proj-arrow{position:absolute;top:14px;right:14px;font-size:1.1rem;color:var(--accent);background:rgba(10,10,10,.65);border:1px solid rgba(200,255,0,.2);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);opacity:0;z-index:2}
+    .card-proj-img-wrap:hover .card-proj-arrow{transform:translate(2px,-2px);opacity:1}
 
     /* ═══ ACHIEVEMENTS CARD ═══ */
     .card-ach-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);transition:padding .3s}
@@ -246,6 +299,9 @@
       .contact-inner{padding:100px 20px}.contact-row{gap:28px;flex-direction:column}
       .contact-form{padding:32px}
       .card-skills-grid{grid-template-columns:1fr}
+      .deck-face{padding:22px 20px 24px}
+      .deck-peek-cat{display:none}
+      .deck-card.is-peeking .deck-face.is-front{transform:translateY(56%) scale(.96)}
       footer{padding:20px;flex-direction:column;gap:6px;text-align:center}
       .cursor,.cursor-follow{display:none}
       #c3d{opacity:.25}
@@ -273,6 +329,7 @@
       <li><a href="#card-experience">Experience</a></li>
       <li><a href="#card-proj-0">Work</a></li>
       <li><a href="#card-achievements">Achievements</a></li>
+      <li><a href="https://drive.google.com/file/d/1d4etukPCmNNGZUwkGB5gWNgMDbxsC-NH/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div style="display:flex;gap:16px;align-items:center;">
@@ -341,16 +398,18 @@
       </div>
       <h2 class="card-title">Technologies I <em>wield.</em></h2>
       <div class="card-skills-grid">
-        <div class="sk-mini"><span class="sk-mini-icon">⚛️</span><div><div class="sk-mini-name">React / TypeScript</div><div class="sk-mini-sub">Component-driven UI · Vite · Tailwind</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🟢</span><div><div class="sk-mini-name">Node.js / Express</div><div class="sk-mini-sub">Backend APIs · worker_threads · JWT</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🐹</span><div><div class="sk-mini-name">Go / Echo</div><div class="sk-mini-sub">High-concurrency backends</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">💻</span><div><div class="sk-mini-name">C/C++ / Java / Python / C#</div><div class="sk-mini-sub">Competitive programming &amp; scripting</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🗄️</span><div><div class="sk-mini-name">PostgreSQL / MongoDB</div><div class="sk-mini-sub">Relational, SQL Server &amp; NoSQL</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">⚡</span><div><div class="sk-mini-name">Redis / Docker</div><div class="sk-mini-sub">Caching, circuit breakers &amp; containers</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">⚛️</span><div><div class="sk-mini-name">React / TypeScript</div><div class="sk-mini-sub">Next.js 16 · Vite · Tailwind</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🟢</span><div><div class="sk-mini-name">Node.js / Express</div><div class="sk-mini-sub">REST APIs · worker_threads · JWT</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🐹</span><div><div class="sk-mini-name">Go / Chi / OPA</div><div class="sk-mini-sub">Echo · Rego · WebSockets</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">💻</span><div><div class="sk-mini-name">C/C++ / Java / Python</div><div class="sk-mini-sub">FastAPI · C# · SQL · CP</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🗄️</span><div><div class="sk-mini-name">PostgreSQL / MongoDB</div><div class="sk-mini-sub">pgvector · Prisma · SQL Server</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">⚡</span><div><div class="sk-mini-name">Redis / Docker</div><div class="sk-mini-sub">Caching · ARQ · circuit breakers</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🤖</span><div><div class="sk-mini-name">AI / RAG / Agents</div><div class="sk-mini-sub">Gemini · ChromaDB · Tool-Calling</div></div></div>
         <div class="sk-mini"><span class="sk-mini-icon">💳</span><div><div class="sk-mini-name">Payments &amp; Cloud</div><div class="sk-mini-sub">Razorpay · Cloudinary · Neon · Upstash</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🌐</span><div><div class="sk-mini-name">Web &amp; CS Core</div><div class="sk-mini-sub">HTML/CSS · jQuery · Bootstrap · OS/DBMS/CN</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🤖</span><div><div class="sk-mini-name">AI / Prompt Eng.</div><div class="sk-mini-sub">LLM tool-calling, workflows &amp; agents</div></div></div>
-        <div class="sk-mini"><span class="sk-mini-icon">🐙</span><div><div class="sk-mini-name">Git / AWS / Postman</div><div class="sk-mini-sub">DevOps, Render, Vercel &amp; testing</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">📱</span><div><div class="sk-mini-name">Mobile &amp; Testing</div><div class="sk-mini-sub">React Native · Expo · Jest · pytest</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">📊</span><div><div class="sk-mini-name">Observability</div><div class="sk-mini-sub">Prometheus · Grafana · Pino · Recharts</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🌐</span><div><div class="sk-mini-name">Web &amp; CS Core</div><div class="sk-mini-sub">jQuery · Bootstrap · OS/DBMS/OOPS/CN</div></div></div>
+        <div class="sk-mini"><span class="sk-mini-icon">🐙</span><div><div class="sk-mini-name">Git / CI / DevOps</div><div class="sk-mini-sub">GitHub Actions · AWS · Render · Vercel</div></div></div>
       </div>
     </div>
 
@@ -372,102 +431,310 @@
         <li>Prevented overselling on one-of-one inventory via <strong>15-minute checkout stock reservations</strong> using PostgreSQL row-level locking (<code>SELECT ... FOR UPDATE</code>), an automated sweeper, and a made-to-order weekly capacity cap.</li>
         <li>Built an <strong>idempotent Razorpay webhook pipeline</strong> with raw-body <strong>HMAC-SHA256</strong> verification and <code>x-razorpay-event-id</code> deduplication, Redis version-key cache-aside invalidation, HttpOnly refresh token rotation, and signed <strong>Cloudinary</strong> uploads.</li>
       </ul>
-      <div class="card-proj-tech"><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>Razorpay</span><span>Neon</span><span>Upstash</span><span>Render</span><span>Vercel</span><span>Cloudinary</span></div>
+      <div class="card-proj-tech"><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TanStack Query</span><span>Razorpay</span><span>Zod</span><span>Helmet</span><span>Resend</span><span>Cloudinary</span></div>
+      <div class="card-proj-links">
+        <a href="https://chambal-knots.vercel.app" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+        <a href="https://github.com/AnshSomani/Chambal_Knots" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+      </div>
     </div>
 
-    <!-- ══ 04 — KESTREL (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-proj-0">
+    <!-- ══ 04 — PROJECT DECK 1 (RIGHT): KESTREL ⇄ RENTAL MANAGEMENT ══ -->
+    <div class="spiral-card card-right deck-card" id="card-proj-0" data-deck="04">
       <div class="card-connector"></div>
       <div class="card-node"></div>
-      <div class="card-header">
-        <span class="card-index">04</span>
-        <span class="card-label">Project</span>
+      <div class="deck-hint">Hover back tab to peek · Click to swap ⇄</div>
+      <div class="deck-stack">
+        <!-- Front: Kestrel -->
+        <article class="deck-face is-front" data-slot="1" data-name="Kestrel" data-cat="High-Performance Engine">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to Kestrel">
+            <div class="deck-peek-left"><span class="deck-peek-idx">04</span><span class="deck-peek-name">Kestrel</span><span class="deck-peek-cat">— High-Performance Engine</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">04</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 1 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/kestrel" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="Kestrel.png" alt="Kestrel dashboard preview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/kestrel" target="_blank" rel="noopener noreferrer" class="card-proj-name">Kestrel</a><span class="card-proj-cat">High-Performance Engine</span></div>
+            <p class="card-proj-desc">Concurrent webhook delivery engine processing 2M-event bursts with zero dropped payloads, 3,846 req/sec ingestion (async in-memory stat aggregator), and 1,652 deliveries/sec via a 32-thread worker pool, FOR UPDATE SKIP LOCKED, Redis circuit breakers, exponential backoff &amp; DLQs.</p>
+            <div class="card-proj-tech"><span>Node.js</span><span>worker_threads</span><span>PostgreSQL</span><span>Redis</span><span>Prometheus</span><span>Grafana</span><span>React</span><span>TypeScript</span></div>
+            <div class="card-proj-links">
+              <a href="https://kestrel-dashboard-vyf9.onrender.com" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Dashboard ↗</a>
+              <a href="https://github.com/AnshSomani/kestrel" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- Back: Rental Management -->
+        <article class="deck-face is-back" data-slot="2" data-name="Rental Management" data-cat="Hackathon Finalist">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to Rental Management">
+            <div class="deck-peek-left"><span class="deck-peek-idx">04</span><span class="deck-peek-name">Rental Management</span><span class="deck-peek-cat">— Hackathon Finalist</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">04</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 2 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/Rental-Management" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="Rental Management.png" alt="Rental Management preview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/Rental-Management" target="_blank" rel="noopener noreferrer" class="card-proj-name">Rental Management</a><span class="card-proj-cat">Hackathon Finalist</span></div>
+            <p class="card-proj-desc">Unified rental operations platform built for Odoo Hackathon 2025 grand finals — quotations, reservations, pickups/returns, flexible invoicing, pricelists &amp; late-fee tracking.</p>
+            <div class="card-proj-tech"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>bcryptjs</span><span>Odoo</span></div>
+            <div class="card-proj-links">
+              <a href="https://rentalapp-szo5.onrender.com" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+              <a href="https://github.com/AnshSomani/Rental-Management" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <a href="https://github.com/AnshSomani/kestrel" target="_blank" class="card-project-link">
-        <div class="card-proj-img-wrap">
-          <img src="Kestrel.png" alt="Kestrel" class="card-proj-img"/>
-          <span class="card-proj-arrow">↗</span>
-        </div>
-        <div class="card-proj-info"><h3 class="card-proj-name">Kestrel</h3><span class="card-proj-cat">High-Performance Engine</span></div>
-        <p class="card-proj-desc">Concurrent webhook delivery engine processing 2M-event bursts with zero dropped payloads, 3,846 req/sec ingestion (async in-memory stat aggregator), and 1,652 deliveries/sec via a 32-thread worker pool, FOR UPDATE SKIP LOCKED, Redis circuit breakers, exponential backoff &amp; DLQs.</p>
-        <div class="card-proj-tech"><span>Node.js</span><span>worker_threads</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TypeScript</span></div>
-      </a>
     </div>
 
-    <!-- ══ 05 — SKILLSWAP (LEFT) ══ -->
-    <div class="spiral-card card-left" id="card-proj-1">
+    <!-- ══ 05 — PROJECT DECK 2 (LEFT): CLAUSEGUARD ⇄ JOB ALERT ══ -->
+    <div class="spiral-card card-left deck-card" id="card-proj-1" data-deck="05">
       <div class="card-connector"></div>
       <div class="card-node"></div>
-      <div class="card-header">
-        <span class="card-index">05</span>
-        <span class="card-label">Project</span>
+      <div class="deck-hint">Hover back tab to peek · Click to swap ⇄</div>
+      <div class="deck-stack">
+        <!-- Front: ClauseGuard -->
+        <article class="deck-face is-front" data-slot="1" data-name="ClauseGuard" data-cat="Cited RAG AI Engine">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to ClauseGuard">
+            <div class="deck-peek-left"><span class="deck-peek-idx">05</span><span class="deck-peek-name">ClauseGuard</span><span class="deck-peek-cat">— Cited RAG AI Engine</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">05</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 1 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/ClauseGuard" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <div class="card-proj-placeholder">
+                <span class="card-proj-placeholder-icon">📑</span>
+                <span class="card-proj-placeholder-title">ClauseGuard</span>
+                <span class="card-proj-placeholder-sub">Hybrid RAG · pgvector HNSW · RBAC</span>
+              </div>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/ClauseGuard" target="_blank" rel="noopener noreferrer" class="card-proj-name">ClauseGuard</a><span class="card-proj-cat">Cited RAG AI Engine</span></div>
+            <p class="card-proj-desc">Full-stack cited-answer RAG assistant for multi-package highway infrastructure PDFs featuring pgvector HNSW + FTS retrieval, interactive PDF highlighting, circular amendment resolution, temporal filtering &amp; package RBAC.</p>
+            <div class="card-proj-tech"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>ARQ</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
+            <div class="card-proj-links">
+              <a href="https://github.com/AnshSomani/ClauseGuard" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- Back: Job Alert -->
+        <article class="deck-face is-back" data-slot="2" data-name="Job Alert" data-cat="AI Automation · 5 Forks">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to Job Alert">
+            <div class="deck-peek-left"><span class="deck-peek-idx">05</span><span class="deck-peek-name">Job Alert</span><span class="deck-peek-cat">— AI Automation · 5 Forks</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">05</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 2 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/Job_Alert" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="Job Alert.png" alt="Job Alert preview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/Job_Alert" target="_blank" rel="noopener noreferrer" class="card-proj-name">Job Alert</a><span class="card-proj-cat">AI Automation · 5 Forks</span></div>
+            <p class="card-proj-desc">Serverless job hunter scraping 8+ platforms twice daily on GitHub Actions, scoring listings against your resume with Gemini 1.5 Flash, SHA-256 URL deduplication &amp; instant Telegram/Discord alerts with Actions Cache state.</p>
+            <div class="card-proj-tech"><span>Node.js</span><span>Gemini AI</span><span>Cheerio</span><span>SerpAPI</span><span>Telegram API</span><span>Discord</span><span>GitHub Actions</span></div>
+            <div class="card-proj-links">
+              <a href="https://github.com/AnshSomani/Job_Alert" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <a href="https://github.com/AnshSomani/SkillSwap" target="_blank" class="card-project-link">
-        <div class="card-proj-img-wrap">
-          <img src="SkillSwap.png" alt="SkillSwap" class="card-proj-img"/>
-          <span class="card-proj-arrow">↗</span>
-        </div>
-        <div class="card-proj-info"><h3 class="card-proj-name">SkillSwap</h3><span class="card-proj-cat">Full-Stack Platform</span></div>
-        <p class="card-proj-desc">Skill exchange marketplace with JWT auth, bcryptjs hashing, multi-skill swapping, request tracking, search/filter, and admin moderation dashboard.</p>
-        <div class="card-proj-tech"><span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>bcryptjs</span></div>
-      </a>
     </div>
 
-    <!-- ══ 06 — SECONDHAND (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-proj-2">
+    <!-- ══ 06 — PROJECT DECK 3 (RIGHT): AGENTSHIELD ⇄ SKILLSWAP ══ -->
+    <div class="spiral-card card-right deck-card" id="card-proj-2" data-deck="06">
       <div class="card-connector"></div>
       <div class="card-node"></div>
-      <div class="card-header">
-        <span class="card-index">06</span>
-        <span class="card-label">Project</span>
+      <div class="deck-hint">Hover back tab to peek · Click to swap ⇄</div>
+      <div class="deck-stack">
+        <!-- Front: AgentShield -->
+        <article class="deck-face is-front" data-slot="1" data-name="AgentShield" data-cat="AI Governance · Go">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to AgentShield">
+            <div class="deck-peek-left"><span class="deck-peek-idx">06</span><span class="deck-peek-name">AgentShield</span><span class="deck-peek-cat">— AI Governance · Go</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">06</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 1 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/agentshield" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="agentshield.png" alt="AgentShield Fleet Overview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/agentshield" target="_blank" rel="noopener noreferrer" class="card-proj-name">AgentShield</a><span class="card-proj-cat">AI Governance · Go</span></div>
+            <p class="card-proj-desc">Real-time governance and policy-enforcement layer for financial AI agents with sub-millisecond Go/OPA checks, multi-dimensional spend caps, instant kill switches &amp; SHA-256 tamper-evident audit logging.</p>
+            <div class="card-proj-tech"><span>Go 1.22</span><span>Chi</span><span>OPA / Rego</span><span>PostgreSQL</span><span>Redis</span><span>WebSockets</span><span>Prometheus</span><span>React</span></div>
+            <div class="card-proj-links">
+              <a href="https://agentshield-gilt.vercel.app" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+              <a href="https://github.com/AnshSomani/agentshield" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- Back: SkillSwap -->
+        <article class="deck-face is-back" data-slot="2" data-name="SkillSwap" data-cat="Full-Stack Platform">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to SkillSwap">
+            <div class="deck-peek-left"><span class="deck-peek-idx">06</span><span class="deck-peek-name">SkillSwap</span><span class="deck-peek-cat">— Full-Stack Platform</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">06</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 2 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/SkillSwap" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="SkillSwap.png" alt="SkillSwap preview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/SkillSwap" target="_blank" rel="noopener noreferrer" class="card-proj-name">SkillSwap</a><span class="card-proj-cat">Full-Stack Platform</span></div>
+            <p class="card-proj-desc">Skill exchange marketplace with JWT auth, bcryptjs hashing, multi-skill swapping, request tracking, search/filter &amp; admin moderation dashboard.</p>
+            <div class="card-proj-tech"><span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>bcryptjs</span></div>
+            <div class="card-proj-links">
+              <a href="https://skill-swap-kht6.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+              <a href="https://github.com/AnshSomani/SkillSwap" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <a href="https://github.com/AnshSomani/SecondHand" target="_blank" class="card-project-link">
-        <div class="card-proj-img-wrap">
-          <img src="SecondHand.png" alt="SecondHand" class="card-proj-img"/>
-          <span class="card-proj-arrow">↗</span>
-        </div>
-        <div class="card-proj-info"><h3 class="card-proj-name">SecondHand</h3><span class="card-proj-cat">E-Commerce</span></div>
-        <p class="card-proj-desc">Campus marketplace for college students to trade pre-owned items. Sustainable, local, zero-logistics.</p>
-        <div class="card-proj-tech"><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
-      </a>
     </div>
 
-    <!-- ══ 07 — JOB ALERT (LEFT) ══ -->
-    <div class="spiral-card card-left" id="card-proj-3">
+    <!-- ══ 07 — PROJECT DECK 4 (LEFT): R2P ⇄ SECONDHAND ══ -->
+    <div class="spiral-card card-left deck-card" id="card-proj-3" data-deck="07">
       <div class="card-connector"></div>
       <div class="card-node"></div>
-      <div class="card-header">
-        <span class="card-index">07</span>
-        <span class="card-label">Project</span>
+      <div class="deck-hint">Hover back tab to peek · Click to swap ⇄</div>
+      <div class="deck-stack">
+        <!-- Front: R2P -->
+        <article class="deck-face is-front" data-slot="1" data-name="R2P" data-cat="GenAI Portfolio Builder">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to R2P">
+            <div class="deck-peek-left"><span class="deck-peek-idx">07</span><span class="deck-peek-name">R2P</span><span class="deck-peek-cat">— GenAI Portfolio Builder</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">07</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 1 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/R2P" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="R2P.png" alt="Resume2Portfolio showcase" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/R2P" target="_blank" rel="noopener noreferrer" class="card-proj-name">R2P (Resume2Portfolio)</a><span class="card-proj-cat">GenAI Web App</span></div>
+            <p class="card-proj-desc">Zero-entry PDF-to-portfolio generator that extracts text and embedded hyperlinks in-memory via pdfjs-dist, structures profiles with Gemini (plus offline regex fallback) &amp; exports standalone HTML + resume.json.</p>
+            <div class="card-proj-tech"><span>Node.js</span><span>Express</span><span>React</span><span>Vite</span><span>Tailwind</span><span>Gemini AI</span><span>pdfjs-dist</span></div>
+            <div class="card-proj-links">
+              <a href="https://github.com/AnshSomani/R2P" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- Back: SecondHand -->
+        <article class="deck-face is-back" data-slot="2" data-name="SecondHand" data-cat="Campus E-Commerce">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to SecondHand">
+            <div class="deck-peek-left"><span class="deck-peek-idx">07</span><span class="deck-peek-name">SecondHand</span><span class="deck-peek-cat">— Campus E-Commerce</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">07</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 2 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/SecondHand" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="SecondHand.png" alt="SecondHand preview" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/SecondHand" target="_blank" rel="noopener noreferrer" class="card-proj-name">SecondHand</a><span class="card-proj-cat">Campus E-Commerce</span></div>
+            <p class="card-proj-desc">Campus marketplace for college students to trade pre-owned items like cycles, mattresses &amp; coolers. Sustainable, local, zero-logistics.</p>
+            <div class="card-proj-tech"><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
+            <div class="card-proj-links">
+              <a href="https://second-hand-client.onrender.com/" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+              <a href="https://github.com/AnshSomani/SecondHand" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <a href="https://github.com/AnshSomani/Job_Alert" target="_blank" class="card-project-link">
-        <div class="card-proj-img-wrap">
-          <img src="Job Alert.png" alt="Job Alert" class="card-proj-img"/>
-          <span class="card-proj-arrow">↗</span>
-        </div>
-        <div class="card-proj-info"><h3 class="card-proj-name">Job Alert</h3><span class="card-proj-cat">Automation</span></div>
-        <p class="card-proj-desc">Automated job notification system with scraping pipelines and real-time preference-based filtering.</p>
-        <div class="card-proj-tech"><span>Python</span><span>Web Scraping</span><span>Automation</span><span>REST API</span></div>
-      </a>
     </div>
 
-    <!-- ══ 08 — RENTAL MANAGEMENT (RIGHT) ══ -->
-    <div class="spiral-card card-right" id="card-proj-4">
+    <!-- ══ 08 — PROJECT DECK 5 (RIGHT): MINILEDGER ⇄ CAL.COM CLONE ══ -->
+    <div class="spiral-card card-right deck-card" id="card-proj-4" data-deck="08">
       <div class="card-connector"></div>
       <div class="card-node"></div>
-      <div class="card-header">
-        <span class="card-index">08</span>
-        <span class="card-label">Project</span>
+      <div class="deck-hint">Hover back tab to peek · Click to swap ⇄</div>
+      <div class="deck-stack">
+        <!-- Front: MiniLedger -->
+        <article class="deck-face is-front" data-slot="1" data-name="MiniLedger" data-cat="Mobile Fintech App">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to MiniLedger">
+            <div class="deck-peek-left"><span class="deck-peek-idx">08</span><span class="deck-peek-name">MiniLedger</span><span class="deck-peek-cat">— Mobile Fintech App</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">08</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 1 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/MiniLedger" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <div class="card-proj-placeholder">
+                <span class="card-proj-placeholder-icon">🏦</span>
+                <span class="card-proj-placeholder-title">MiniLedger</span>
+                <span class="card-proj-placeholder-sub">React Native · Prisma · Decimal(10,2)</span>
+              </div>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/MiniLedger" target="_blank" rel="noopener noreferrer" class="card-proj-name">MiniLedger</a><span class="card-proj-cat">Mobile Fintech App</span></div>
+            <p class="card-proj-desc">Full-stack mobile ledger monorepo to track lent money, due dates &amp; transfer receipts with exact Decimal(10,2) PostgreSQL aggregation, OTP/JWT auth, Zod validation &amp; Jest/Supertest suite.</p>
+            <div class="card-proj-tech"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span><span>Zod</span><span>Jest</span></div>
+            <div class="card-proj-links">
+              <a href="https://github.com/AnshSomani/MiniLedger" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- Back: Cal.com Clone -->
+        <article class="deck-face is-back" data-slot="2" data-name="Cal.com Clone" data-cat="Full-Stack Scheduling">
+          <div class="deck-peek-bar" role="button" tabindex="0" aria-label="Swap to Cal.com Clone">
+            <div class="deck-peek-left"><span class="deck-peek-idx">08</span><span class="deck-peek-name">Cal.com Clone</span><span class="deck-peek-cat">— Full-Stack Scheduling</span></div>
+            <span class="deck-swap-pill">Click to Swap ⇄</span>
+          </div>
+          <div class="card-header">
+            <span class="card-index">08</span>
+            <span class="card-label">Project</span>
+            <span class="card-deck-tag">DECK 2 OF 2</span>
+          </div>
+          <div class="deck-body">
+            <a href="https://github.com/AnshSomani/calcom-clone" target="_blank" rel="noopener noreferrer" class="card-proj-img-wrap">
+              <img src="calcom-clone.png" alt="Cal.com Clone event types" class="card-proj-img"/>
+              <span class="card-proj-arrow">↗</span>
+            </a>
+            <div class="card-proj-info"><a href="https://github.com/AnshSomani/calcom-clone" target="_blank" rel="noopener noreferrer" class="card-proj-name">Cal.com Clone</a><span class="card-proj-cat">Full-Stack Scheduling</span></div>
+            <p class="card-proj-desc">Scheduling and booking platform with customizable event types, timezone-aware weekly availability, date overrides, dynamic slot computation &amp; email confirmations.</p>
+            <div class="card-proj-tech"><span>Next.js 16</span><span>React</span><span>Tailwind v4</span><span>Express</span><span>PostgreSQL</span><span>Nodemailer</span></div>
+            <div class="card-proj-links">
+              <a href="https://calcom-clone-inky.vercel.app" target="_blank" rel="noopener noreferrer" class="card-ext-link primary">Live Demo ↗</a>
+              <a href="https://github.com/AnshSomani/calcom-clone" target="_blank" rel="noopener noreferrer" class="card-ext-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <a href="https://github.com/AnshSomani/Rental-Management" target="_blank" class="card-project-link">
-        <div class="card-proj-img-wrap">
-          <img src="Rental Management.png" alt="Rental Management" class="card-proj-img"/>
-          <span class="card-proj-arrow">↗</span>
-        </div>
-        <div class="card-proj-info"><h3 class="card-proj-name">Rental Management</h3><span class="card-proj-cat">Hackathon Winner</span></div>
-        <p class="card-proj-desc">Property management platform built for Odoo Hackathon 2025 finals. Listings, tenants, payments, dashboard.</p>
-        <div class="card-proj-tech"><span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Odoo</span></div>
-      </a>
     </div>
 
     <!-- ══ 09 — ACHIEVEMENTS (LEFT) ══ -->
@@ -504,8 +771,10 @@
         </div>
         <div class="contact-row">
           <div class="contact-col"><div class="cc-label">Email</div><a href="mailto:anshsomani05@gmail.com" class="cc-link">anshsomani05@gmail.com</a></div>
-          <div class="contact-col"><div class="cc-label">GitHub</div><a href="https://github.com/AnshSomani" target="_blank" class="cc-link">github.com/AnshSomani</a></div>
-          <div class="contact-col"><div class="cc-label">LinkedIn</div><a href="https://linkedin.com/in/ansh-somani" target="_blank" class="cc-link">linkedin.com/in/ansh-somani</a></div>
+          <div class="contact-col"><div class="cc-label">GitHub</div><a href="https://github.com/AnshSomani" target="_blank" rel="noopener noreferrer" class="cc-link">github.com/AnshSomani</a></div>
+          <div class="contact-col"><div class="cc-label">LinkedIn</div><a href="https://www.linkedin.com/in/ansh-somani-98527428a/" target="_blank" rel="noopener noreferrer" class="cc-link">linkedin.com/in/ansh-somani-98527428a</a></div>
+          <div class="contact-col"><div class="cc-label">Codolio</div><a href="https://codolio.com/profile/ImagineAnsh" target="_blank" rel="noopener noreferrer" class="cc-link">codolio.com/profile/ImagineAnsh</a></div>
+          <div class="contact-col"><div class="cc-label">Resume</div><a href="https://drive.google.com/file/d/1d4etukPCmNNGZUwkGB5gWNgMDbxsC-NH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cc-link">View Latest Resume ↗</a></div>
           <div class="contact-col"><div class="cc-label">Phone</div><a href="tel:+916376289557" class="cc-link">+91 63762 89557</a></div>
         </div>
       </div>
@@ -728,17 +997,73 @@
     requestAnimationFrame(cursorLoop);
   })();
 
-  function setCursorHover(){ curf.classList.add('big'); curf.classList.remove('proj-hover'); }
-  function setCursorProj(){ curf.classList.add('proj-hover'); curf.classList.remove('big'); }
-  function setCursorNormal(){ curf.classList.remove('big','proj-hover'); }
+  function setCursorHover(){ curf.classList.add('big'); curf.classList.remove('proj-hover','swap-hover'); }
+  function setCursorProj(){ curf.classList.add('proj-hover'); curf.classList.remove('big','swap-hover'); }
+  function setCursorSwap(){ curf.classList.add('swap-hover'); curf.classList.remove('big','proj-hover'); }
+  function setCursorNormal(){ curf.classList.remove('big','proj-hover','swap-hover'); }
 
-  document.querySelectorAll('a,button,.nav-pill,.nav-links a,.cc-link,.card-about-tags span,.sk-mini,.card-ach-item').forEach(el => {
+  document.querySelectorAll('a,button,.nav-pill,.nav-links a,.cc-link,.card-about-tags span,.sk-mini,.card-ach-item,.card-ext-link').forEach(el => {
     el.addEventListener('mouseenter', setCursorHover);
     el.addEventListener('mouseleave', setCursorNormal);
   });
-  document.querySelectorAll('.card-project-link').forEach(el => {
+  document.querySelectorAll('.card-project-link,.card-proj-img-wrap').forEach(el => {
     el.addEventListener('mouseenter', setCursorProj);
     el.addEventListener('mouseleave', setCursorNormal);
+  });
+
+  // ═══════════════════════════════════════════════════
+  // 2b. INTERACTIVE POKER-CARD PROJECT DECKS
+  // ═══════════════════════════════════════════════════
+  document.querySelectorAll('.deck-card').forEach(deck => {
+    const stack = deck.querySelector('.deck-stack');
+    const faces = Array.from(deck.querySelectorAll('.deck-face'));
+    if (faces.length !== 2) return;
+
+    function swapDeck() {
+      const front = deck.querySelector('.deck-face.is-front');
+      const back = deck.querySelector('.deck-face.is-back');
+      if (!front || !back) return;
+      front.classList.remove('is-front');
+      front.classList.add('is-back');
+      back.classList.remove('is-back');
+      back.classList.add('is-front');
+      deck.classList.remove('is-peeking');
+      setCursorNormal();
+    }
+
+    faces.forEach(face => {
+      face.addEventListener('mouseenter', () => {
+        if (face.classList.contains('is-back')) {
+          deck.classList.add('is-peeking');
+          setCursorSwap();
+        }
+      });
+      face.addEventListener('click', (e) => {
+        if (!face.classList.contains('is-back')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        swapDeck();
+      });
+      const peekBar = face.querySelector('.deck-peek-bar');
+      if (peekBar) {
+        peekBar.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && face.classList.contains('is-back')) {
+            e.preventDefault();
+            swapDeck();
+          }
+        });
+      }
+      face.addEventListener('mousemove', e => {
+        const r = face.getBoundingClientRect();
+        face.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100) + '%');
+        face.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+
+    stack.addEventListener('mouseleave', () => {
+      deck.classList.remove('is-peeking');
+      setCursorNormal();
+    });
   });
 
   // Card glow follows mouse
@@ -782,12 +1107,12 @@
     '2× ICPC Regionalist (2025 & 2026)',
     'ICPC 2026 — Rank 7 Mathura · Rank 40 Kanpur',
     'Freelance Dev — Chambal Knots',
+    'AgentShield — Go / OPA AI Governance',
+    'ClauseGuard — Cited Hybrid RAG Engine',
     'LeetCode Knight — Rating 2015',
-    'Building full-stack MERN & Postgres apps',
     'Codeforces Expert (1619)',
     'const passion = "code";',
-    'git push origin main',
-    'npm run build-the-future'
+    'git push origin main'
   ];
   let twIdx = 0, twChar = 0, twDeleting = false, twTimeout;
   const twEl = document.getElementById('tw-text');
@@ -1059,14 +1384,15 @@
   tov.onclick = e => { if(e.target === tov) tov.classList.remove('on'); };
 
   const cmds = {
-    help: 'Commands:\n  <span class="hl">about</span> · <span class="hl">experience</span> · <span class="hl">skills</span> · <span class="hl">projects</span>\n  <span class="hl">achievements</span> · <span class="hl">education</span> · <span class="hl">contact</span> · <span class="hl">clear</span> · <span class="hl">exit</span>',
+    help: 'Commands:\n  <span class="hl">about</span> · <span class="hl">experience</span> · <span class="hl">skills</span> · <span class="hl">projects</span>\n  <span class="hl">achievements</span> · <span class="hl">education</span> · <span class="hl">resume</span> · <span class="hl">contact</span> · <span class="hl">clear</span> · <span class="hl">exit</span>',
     about: '👋 <span class="hl">Ansh Somani</span> — B.Tech CSE @ IIIT Kota\nFull-stack dev · 2× ICPC Regionalist · CF Expert\nFreelance dev @ Chambal Knots · Algorithmus Core Member',
-    experience: '💼 <span class="hl">Freelance Full-Stack Developer — Chambal Knots</span> (Nov–Dec 2026)\nB2C e-commerce (Node.js, PostgreSQL, Redis, React, Razorpay)\nHosted on Neon · Upstash · Render · Vercel\nSELECT ... FOR UPDATE reservations · Idempotent HMAC-SHA256 webhooks\nRedis version-key cache invalidation · Signed Cloudinary uploads',
-    skills: '⚛️ React · TypeScript · Vite · Tailwind · jQuery · Bootstrap\n🟢 Node.js · Express · worker_threads · Go · Echo\n🗄️ PostgreSQL · MongoDB · SQL Server · Redis\n💻 C/C++ · Java · Python · C# · SQL · HTML/CSS/JSON\n💳 Razorpay · Cloudinary · Neon · Upstash · Render · Vercel\n🤖 AI/ML · Prompt Engineering · LLM Tool-Calling &amp; Agents\n🛠️ Git · AWS · Docker · Postman · OS/DBMS/OOPS/CN',
-    projects: '01 <span class="hl">Kestrel</span> — High-throughput webhook delivery engine\n02 <span class="hl">SkillSwap</span> — Skill exchange marketplace\n03 <span class="hl">SecondHand</span> — Campus e-commerce\n04 <span class="hl">Job Alert</span> — Automated notifications\n05 <span class="hl">Rental Mgmt</span> — Odoo Hackathon finalist',
+    experience: '💼 <span class="hl">Freelance Full-Stack Developer — Chambal Knots</span> (Nov–Dec 2026)\nLive: chambal-knots.vercel.app · Repo: github.com/AnshSomani/Chambal_Knots\nB2C e-commerce (Node.js, PostgreSQL, Redis, React, Razorpay)\nSELECT ... FOR UPDATE reservations · Idempotent HMAC-SHA256 webhooks\nRedis version-key cache invalidation · Signed Cloudinary uploads',
+    skills: '⚛️ React · Next.js 16 · TypeScript · Vite · Tailwind · jQuery · Bootstrap\n🟢 Node.js · Express · worker_threads · Go · Chi · OPA/Rego · Echo\n🗄️ PostgreSQL · pgvector · Prisma · MongoDB · SQL Server · Redis · ARQ\n💻 C/C++ · Java · Python · FastAPI · C# · SQL · React Native · Expo\n🤖 RAG · Gemini AI · ChromaDB · Prompt Engineering · LLM Tool-Calling\n📊 Prometheus · Grafana · Pino · Recharts · Jest · pytest · Zod\n🛠️ Docker · GitHub Actions · AWS · Neon · Upstash · Render · Vercel',
+    projects: '01 <span class="hl">Kestrel</span> — High-throughput webhook engine (live)\n02 <span class="hl">ClauseGuard</span> — Cited-answer hybrid RAG assistant\n03 <span class="hl">AgentShield</span> — Go/OPA AI governance layer (live)\n04 <span class="hl">R2P</span> — PDF Resume2Portfolio generator (Gemini)\n05 <span class="hl">MiniLedger</span> — React Native/Expo fintech ledger\n06 <span class="hl">Job Alert</span> — Node.js + Gemini job bot (5 forks)\n07 <span class="hl">SkillSwap</span> — Skill exchange marketplace (live)\n08 <span class="hl">SecondHand</span> — Campus e-commerce (live)\n09 <span class="hl">Rental Mgmt</span> — Odoo Hackathon finalist (live)\n10 <span class="hl">Cal.com Clone</span> — Next.js 16 scheduling app (live)',
     achievements: '🥇 ICPC 2026 Regionalist — Rank 7 (Mathura) · Rank 40 (Kanpur)\n🏆 ICPC 2025 Regionalist — Rank 90 (Kanpur)\n🟣 CF Expert (1619) · ⭐ CC 4★ (1834) · ♞ LC Knight (2015)\n🛒 Flipkart Grid 7.0 Semi-finalist · 🏅 Odoo Hackathon 2025 Finalist\n🔗 HackTheChain 3.0 Grand Finalist · 🧠 Microsoft AI Fluency Trophy (2026)',
     education: '🎓 B.Tech CSE — IIIT Kota — 9.38 CGPA (Till 6th Sem) — 2023–27\n📜 12th CBSE — 88% (2023) · 10th CBSE — 95.8% (2021)',
-    contact: '📧 anshsomani05@gmail.com\n📱 +91 63762-89557\n🐙 github.com/AnshSomani\n💼 linkedin.com/in/ansh-somani'
+    resume: '📄 <a href="https://drive.google.com/file/d/1d4etukPCmNNGZUwkGB5gWNgMDbxsC-NH/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open Latest Resume ↗</a>',
+    contact: '📧 anshsomani05@gmail.com\n📱 +91 63762-89557\n🐙 github.com/AnshSomani\n💼 linkedin.com/in/ansh-somani-98527428a\n📊 codolio.com/profile/ImagineAnsh'
   };
 
   ti.onkeydown = e => {
